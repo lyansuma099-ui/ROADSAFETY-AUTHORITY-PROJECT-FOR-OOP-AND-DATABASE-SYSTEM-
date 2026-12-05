@@ -1,0 +1,14 @@
+flowchart LR
+    U["Officer<br/>(Admin, Clerk, Examiner,<br/>Inspector, Traffic Officer)"] --> G
+    subgraph FE["FRONT END - Python (OOP 1)"]
+        G["gui/<br/>PyQt6 windows, tabs, forms"] --> M["models/<br/>OOP classes + validation"]
+        G --> S["services/<br/>Registry (dict, list, tuple) + Session"]
+        G --> R["database/<br/>Repositories + psycopg2"]
+        R --> M
+    end
+    R -- "parameterised SQL / CALL" --> D
+    subgraph BE["BACK END - PostgreSQL (Database Systems)"]
+        D["16 tables (3NF)"] --- V["13 views"]
+        D --- P["7 functions + 5 procedures"]
+        D --- T["triggers (business rules + audit)"]
+    end

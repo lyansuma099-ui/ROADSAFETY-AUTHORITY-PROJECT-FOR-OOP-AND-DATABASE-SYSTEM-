@@ -1,0 +1,54 @@
+classDiagram
+    class BaseEntity {
+        <<abstract>>
+        -_id
+        +validate()*
+        +to_db()*
+        +to_dict()*
+        +describe()*
+        +from_row()* classmethod
+        +instances_created() classmethod
+        +clean_text() static
+    }
+    class Person {
+        <<abstract>>
+        -_phone
+        -_email
+        +full_name*
+        +role_label()*
+    }
+    class Driver
+    class Officer
+    class Permit {
+        <<abstract>>
+        +calculate_fee()*
+        +holder_label()*
+        +is_valid()
+        +days_left()
+        +add_months() static
+    }
+    class Auditable {
+        <<mixin>>
+        +record_change()
+        +history
+    }
+    class DrivingLicense
+    class VehiclePermit
+    class Vehicle
+    class Fine
+    class Payment
+    class DrivingTest
+    class Inspection
+    BaseEntity <|-- Person
+    Person <|-- Driver
+    Person <|-- Officer
+    BaseEntity <|-- Permit
+    Permit <|-- DrivingLicense
+    Permit <|-- VehiclePermit
+    Auditable <|-- DrivingLicense
+    Auditable <|-- VehiclePermit
+    BaseEntity <|-- Vehicle
+    BaseEntity <|-- Fine
+    BaseEntity <|-- Payment
+    BaseEntity <|-- DrivingTest
+    BaseEntity <|-- Inspection

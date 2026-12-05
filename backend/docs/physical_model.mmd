@@ -1,0 +1,137 @@
+erDiagram
+    districts ||--o{ drivers : "lives in"
+    districts ||--o{ officers : "works in"
+    drivers ||--o{ driving_licenses : "holds"
+    drivers ||--o{ driving_tests : "takes"
+    drivers ||--o{ vehicles : "owns"
+    drivers ||--o{ fines : "receives"
+    drivers ||--o{ payments : "makes"
+    license_categories ||--o{ driving_licenses : "classifies"
+    license_categories ||--o{ driving_tests : "tested for"
+    officers ||--o{ driving_licenses : "issues"
+    officers ||--o{ driving_tests : "examines"
+    officers ||--o{ inspections : "performs"
+    officers ||--o{ fines : "writes"
+    officers ||--o{ payments : "receives"
+    officers ||--o{ vehicle_permits : "issues"
+    vehicle_types ||--o{ vehicles : "types"
+    vehicles ||--o{ vehicle_permits : "has"
+    vehicles ||--o{ inspections : "undergoes"
+    vehicles ||--o{ fines : "involved in"
+    permit_types ||--o{ vehicle_permits : "defines"
+    violation_types ||--o{ fines : "classifies"
+    driving_licenses ||--o{ license_renewals : "renewed by"
+    driving_licenses ||--o{ payments : "paid by"
+    vehicle_permits ||--o{ payments : "paid by"
+    fines ||--o{ payments : "settled by"
+    payments ||--o| license_renewals : "funds"
+
+    districts { int district_id PK
+        string name UK
+        string region }
+    officers { int officer_id PK
+        string badge_number UK
+        string full_name
+        string role
+        int district_id FK
+        string username UK
+        string password_hash }
+    drivers { int driver_id PK
+        string national_id UK
+        string first_name
+        string last_name
+        date date_of_birth
+        char gender
+        string phone
+        string email
+        int district_id FK
+        bytea photo }
+    license_categories { int category_id PK
+        char code UK
+        string description
+        int min_age
+        int validity_years
+        decimal fee }
+    driving_tests { int test_id PK
+        int driver_id FK
+        int category_id FK
+        string test_type
+        date test_date
+        int score
+        bool passed
+        int examiner_id FK }
+    driving_licenses { int license_id PK
+        string license_number UK
+        int driver_id FK
+        int category_id FK
+        date issue_date
+        date expiry_date
+        string status
+        int issued_by FK
+        bytea photo }
+    license_renewals { int renewal_id PK
+        int license_id FK
+        date previous_expiry
+        date new_expiry
+        int renewed_by FK
+        int payment_id FK }
+    vehicle_types { int type_id PK
+        string name UK }
+    vehicles { int vehicle_id PK
+        string plate_number UK
+        string chassis_number UK
+        int owner_id FK
+        int type_id FK
+        string make
+        string model
+        int manufacture_year
+        string status
+        bytea photo }
+    permit_types { int permit_type_id PK
+        string name UK
+        int validity_months
+        decimal fee }
+    vehicle_permits { int permit_id PK
+        string permit_number UK
+        int vehicle_id FK
+        int permit_type_id FK
+        date issue_date
+        date expiry_date
+        string status
+        int issued_by FK }
+    inspections { int inspection_id PK
+        int vehicle_id FK
+        int inspector_id FK
+        date inspection_date
+        string result
+        int odometer_km }
+    violation_types { int violation_id PK
+        string code UK
+        decimal fine_amount
+        int demerit_points }
+    fines { int fine_id PK
+        string ticket_number UK
+        int driver_id FK
+        int vehicle_id FK
+        int violation_id FK
+        int officer_id FK
+        decimal amount
+        int demerit_points
+        date due_date
+        string status }
+    payments { int payment_id PK
+        string receipt_number UK
+        int driver_id FK
+        string payment_type
+        int license_id FK
+        int permit_id FK
+        int fine_id FK
+        decimal amount
+        string method
+        int received_by FK }
+    audit_log { bigint log_id PK
+        string table_name
+        string operation
+        int record_id
+        jsonb old_data
+        jsonb new_data }

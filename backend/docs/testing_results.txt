@@ -1,0 +1,80 @@
+ROAD SAFETY AUTHORITY - DATABASE TEST RESULTS
+Script: sql/10_testing.sql     Database: PostgreSQL 16 (road_safety_db)
+Run date: 2026-11-25
+
+================  TEST RESULTS  ================
+ #  |  category  |                          description                           | result |                                 actual                                 
+----+------------+----------------------------------------------------------------+--------+------------------------------------------------------------------------
+  1 | Constraint | Duplicate national ID is rejected                              | PASS   | duplicate key value violates unique constraint "drivers_national_id_ke
+  2 | Constraint | Invalid gender value is rejected                               | PASS   | new row for relation "drivers" violates check constraint "drivers_gend
+  3 | Constraint | Invalid plate format is rejected                               | PASS   | new row for relation "vehicles" violates check constraint "chk_plate_f
+  4 | Constraint | Test score above 100 is rejected                               | PASS   | new row for relation "driving_tests" violates check constraint "drivin
+  5 | Constraint | Foreign key: vehicle owner must exist                          | PASS   | insert or update on table "vehicles" violates foreign key constraint "
+  6 | Constraint | License expiry must be after issue date                        | PASS   | new row for relation "driving_licenses" violates check constraint "chk
+  7 | Constraint | A payment cannot point at two targets                          | PASS   | new row for relation "payments" violates check constraint "chk_payment
+  8 | Constraint | Only one live license per driver and category                  | PASS   | duplicate key value violates unique constraint "uq_one_live_license_pe
+  9 | Trigger    | Driver younger than 16 is rejected                             | PASS   | Driver must be at least 16 years old (date of birth: 2014-11-28)
+ 10 | Trigger    | Insert driver with messy name/e-mail                           | PASS   | success
+ 11 | Trigger    | Name is converted to "John Macauley"                           | PASS   | John Macauley
+ 12 | Trigger    | E-mail is converted to lower case                              | PASS   | john@example.sl
+ 13 | Trigger    | Insert vehicle with lower-case plate                           | PASS   | success
+ 14 | Trigger    | Plate is converted to upper case                               | PASS   | QWE 4321
+ 15 | Trigger    | License refused: driver too young for category B               | PASS   | Driver is 17 years old; category B requires at least 18 years
+ 16 | Trigger    | License refused: Practical test not passed                     | PASS   | Driver has not passed the Practical test for category B
+ 17 | Trigger    | License refused: no Theory test at all                         | PASS   | Driver has not passed the Theory test for category A
+ 18 | Trigger    | Road Worthiness refused without a recent passed inspection     | PASS   | Vehicle QWE 4321 has no passed inspection in the last 90 days; Road Wo
+ 19 | Trigger    | Permit refused for a STOLEN vehicle                            | PASS   | Vehicle YLL 5792 is Stolen and cannot receive a permit
+ 20 | Trigger    | Fine inserted WITHOUT amount, points, due date, ticket number  | PASS   | success
+ 21 | Trigger    | Fine amount copied from tariff (illegal parking = 100)         | PASS   | 100
+ 22 | Trigger    | Ticket number generated automatically                          | PASS   | true
+ 23 | Trigger    | Driver 7 starts with 10 demerit points                         | PASS   | 10
+ 24 | Trigger    | Issue dangerous-driving fine (6 pts) to driver 7               | PASS   | success
+ 25 | Trigger    | Driver 7 license is SUSPENDED automatically (16 >= 12 points)  | PASS   | Suspended
+ 26 | Trigger    | Paid fine is locked against changes                            | PASS   | Ticket TKT-2026-000001 is already paid and can no longer be changed
+ 27 | Trigger    | Revoked license can never be reactivated                       | PASS   | License DL-2023-000015 was revoked and can never be reactivated
+ 28 | Trigger    | Try to mark an expired license Active                          | PASS   | success
+ 29 | Trigger    | ... status is corrected back to Expired                        | PASS   | Expired
+ 30 | Trigger    | Payment with the wrong amount is rejected                      | PASS   | Incorrect amount: 1.00 paid but 300.00 is due
+ 31 | Trigger    | Payments cannot be updated                                     | PASS   | Payments are a permanent ledger and cannot be changed (receipt RCT-100
+ 32 | Trigger    | Payments cannot be deleted                                     | PASS   | Payments are a permanent ledger and cannot be deleted (receipt RCT-100
+ 33 | Trigger    | An Examiner cannot issue fines (role check)                    | PASS   | Officer role "Examiner" is not allowed to perform this action (allowed
+ 34 | Trigger    | A Licensing Clerk cannot record inspections (role check)       | PASS   | Officer role "Licensing Clerk" is not allowed to perform this action (
+ 35 | Trigger    | Update a driver phone number                                   | PASS   | success
+ 36 | Trigger    | Audit log recorded the UPDATE                                  | PASS   | 1
+ 37 | Procedure  | sp_issue_license: driver 3, category A                         | PASS   | success
+ 38 | Procedure  | ... license row created                                        | PASS   | 1
+ 39 | Procedure  | ... payment row created with the category fee (150)            | PASS   | 150
+ 40 | Procedure  | sp_issue_license: second live license in same category refused | PASS   | duplicate key value violates unique constraint "uq_one_live_license_pe
+ 41 | Procedure  | sp_renew_license: license 21 (expires in 5 days)               | PASS   | success
+ 42 | Procedure  | ... new expiry is 5 years after the old expiry                 | PASS   | true
+ 43 | Procedure  | ... renewal history row exists                                 | PASS   | 1
+ 44 | Procedure  | sp_renew_license: suspended license refused                    | PASS   | License DL-2025-000014 is Suspended and cannot be renewed
+ 45 | Procedure  | sp_pay_fine: pay ticket 4                                      | PASS   | success
+ 46 | Procedure  | ... ticket is now Paid                                         | PASS   | Paid
+ 47 | Procedure  | sp_pay_fine: paying the same ticket twice is refused           | PASS   | Ticket TKT-2026-000004 is already Paid and cannot be paid
+ 48 | Procedure  | sp_refresh_statuses: housekeeping run                          | PASS   | success
+ 49 | Procedure  | ... no unpaid fine is past its due date but still "Unpaid"     | PASS   | 0
+ 50 | Function   | fn_driver_age(2000-01-01, 2020-06-01) = 20                     | PASS   | 20
+ 51 | Function   | fn_authenticate: correct password returns the officer          | PASS   | Admin
+ 52 | Function   | fn_authenticate: wrong password returns nothing                | PASS   | 0
+ 53 | Function   | fn_license_is_valid: expired license is not valid              | PASS   | false
+ 54 | Function   | fn_license_is_valid: unknown license is not valid              | PASS   | false
+ 55 | Function   | fn_revenue_report returns data for the last year               | PASS   | true
+ 56 | View       | v_dashboard_summary returns exactly one row                    | PASS   | 1
+ 57 | View       | v_unpaid_fines shows only Unpaid / Overdue                     | PASS   | 0
+ 58 | View       | v_licenses_expiring_soon: all within 30 days                   | PASS   | 0
+ 59 | View       | v_license_details has one row per license                      | PASS   | true
+(59 rows)
+
+================  SUMMARY  ================
+  category  | tests | passed | failed 
+------------+-------+--------+--------
+ Procedure  |    13 |     13 |      0
+ View       |     4 |      4 |      0
+ Constraint |     8 |      8 |      0
+ Function   |     6 |      6 |      0
+ Trigger    |    28 |     28 |      0
+ TOTAL      |    59 |     59 |      0
+(6 rows)
+
+ROLLBACK

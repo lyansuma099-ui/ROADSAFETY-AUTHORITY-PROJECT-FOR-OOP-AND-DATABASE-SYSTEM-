@@ -1,0 +1,464 @@
+ driver_id | first_name | last_name |    phone     |      district      
+-----------+------------+-----------+--------------+--------------------
+        27 | Sulaiman   | Bangura   | +23276390231 | Western Area Urban
+        17 | Hassanatu  | Cole      | +23276576172 | Western Area Rural
+         5 | Memunatu   | Cole      | +23276727278 | Western Area Urban
+        20 | Patrick    | Cole      | +23276820536 | Western Area Urban
+        28 | Sulaiman   | Cole      | +23276269230 | Western Area Urban
+         2 | Abdul      | Conteh    | +23276227268 | Western Area Urban
+        22 | Kadiatu    | Conteh    | +23276866478 | Western Area Urban
+        29 | Brima      | Kamara    | +23276531638 | Western Area Urban
+         8 | Brima      | Macauley  | +23276297687 | Western Area Urban
+         1 | Hassanatu  | Macauley  | +23276443681 | Western Area Rural
+        24 | Samuel     | Sankoh    | +23276919504 | Western Area Urban
+        12 | Santigie   | Williams  | +23276419720 | Western Area Rural
+(12 rows)
+
+ driver_id | first_name | last_name | national_id 
+-----------+------------+-----------+-------------
+        14 | Rugiatu    | Kanu      | SL-72773682
+        22 | Kadiatu    | Conteh    | SL-86241241
+        29 | Brima      | Kamara    | SL-11861671
+(3 rows)
+
+ first_name | last_name | date_of_birth | age 
+------------+-----------+---------------+-----
+ Nenneh     | Lahai     | 1971-04-08    |  55
+ Rugiatu    | Kanu      | 1972-01-12    |  54
+ Brima      | Macauley  | 1972-03-28    |  54
+ Patrick    | Williams  | 1973-08-02    |  53
+ Memunatu   | Koroma    | 1973-08-16    |  53
+ Marie      | Mends     | 1976-05-18    |  50
+ Hassanatu  | Cole      | 1976-06-06    |  50
+ Memunatu   | Williams  | 1978-03-21    |  48
+ Hassanatu  | Fofanah   | 1980-08-25    |  46
+ Sulaiman   | Bangura   | 1980-12-29    |  45
+ Sulaiman   | Cole      | 1981-05-21    |  45
+ Fatmata    | Barrie    | 1984-04-13    |  42
+ Marie      | Sesay     | 1989-06-25    |  37
+(13 rows)
+
+ plate_number |  make  |  model  | manufacture_year | age_years 
+--------------+--------+---------+------------------+-----------
+ DMV 4314     | Toyota | HiAce   |             2004 |        22
+ FXC 4673     | Toyota | Corolla |             2004 |        22
+ XDY 4501     | Toyota | HiAce   |             2004 |        22
+ UFR 6742     | Bajaj  | RE Auto |             2007 |        19
+ EAD 6519     | Honda  | Civic   |             2009 |        17
+ PBS 4183     | Honda  | Civic   |             2009 |        17
+ XRU 7993     | Toyota | RAV4    |             2010 |        16
+(7 rows)
+
+ code  |                description                | fine_amount | demerit_points 
+-------+-------------------------------------------+-------------+----------------
+ DUI   | Driving under the influence of alcohol    |     3000.00 |             12
+ DGD   | Dangerous driving                         |     1500.00 |              6
+ OVL   | Overloading passengers or goods           |      800.00 |              4
+ SPD-2 | Speeding more than 20 km/h over the limit |      700.00 |              4
+ RLJ   | Running a red light                       |      600.00 |              4
+(5 rows)
+
+ license_number |       holder       | category | issue_date | expiry_date |  status   |    issued_by    
+----------------+--------------------+----------+------------+-------------+-----------+-----------------
+ DL-2020-000022 | Memunatu Koroma    | B        | 2020-01-21 | 2025-01-19  | Expired   | Ibrahim Bangura
+ DL-2020-000013 | Hassanatu Cole     | B        | 2020-08-08 | 2025-08-07  | Expired   | Ibrahim Bangura
+ DL-2021-000025 | Brima Kamara       | B        | 2021-01-30 | 2026-01-29  | Expired   | Aminata Conteh
+ DL-2023-000012 | Fatmata Sesay      | E        | 2023-05-05 | 2026-05-04  | Expired   | Aminata Conteh
+ DL-2021-000016 | Patrick Cole       | A        | 2021-06-04 | 2026-06-03  | Expired   | Aminata Conteh
+ DL-2021-000024 | Sulaiman Cole      | A        | 2021-08-28 | 2026-08-27  | Expired   | Fatmata Sesay
+ DL-2022-000021 | Rugiatu Barrie     | C        | 2021-12-01 | 2026-11-30  | Active    | Fatmata Sesay
+ DL-2022-000019 | Fatmata Bangura    | B        | 2021-12-08 | 2026-12-07  | Active    | Aminata Conteh
+ DL-2024-000029 | Alpha Barrie       | D        | 2023-12-14 | 2026-12-13  | Active    | Aminata Conteh
+ DL-2022-000020 | Samuel Sankoh      | B        | 2021-12-21 | 2026-12-20  | Active    | Ibrahim Bangura
+ DL-2022-000030 | Brima Macauley     | B        | 2022-01-05 | 2027-01-04  | Active    | Fatmata Sesay
+ DL-2022-000017 | Nenneh Williams    | B        | 2022-02-09 | 2027-02-08  | Active    | Ibrahim Bangura
+ DL-2024-000008 | Santigie Williams  | D        | 2024-02-29 | 2027-02-28  | Active    | Ibrahim Bangura
+ DL-2024-000018 | Kadiatu Conteh     | D        | 2024-09-16 | 2027-09-16  | Active    | Fatmata Sesay
+ DL-2022-000001 | Memunatu Cole      | B        | 2022-10-17 | 2027-10-16  | Active    | Ibrahim Bangura
+ DL-2023-000015 | Marie Sesay        | B        | 2023-08-13 | 2028-08-11  | Revoked   | Fatmata Sesay
+ DL-2018-000005 | Marie Mends        | B        | 2018-09-08 | 2028-09-05  | Active    | Ibrahim Bangura
+ DL-2024-000002 | Hawa Samura        | B        | 2024-06-08 | 2029-06-07  | Active    | Ibrahim Bangura
+ DL-2025-000006 | Nenneh Lahai       | C        | 2024-12-25 | 2029-12-24  | Active    | Ibrahim Bangura
+ DL-2025-000014 | Memunatu Williams  | C        | 2025-07-13 | 2030-07-12  | Suspended | Ibrahim Bangura
+ DL-2025-000004 | Brima Macauley     | A        | 2025-10-21 | 2030-10-20  | Active    | Fatmata Sesay
+ DL-2026-000028 | Hawa Samura        | C        | 2026-01-29 | 2031-01-28  | Active    | Fatmata Sesay
+ DL-2021-000003 | Fatmata Barrie     | B        | 2021-02-24 | 2031-02-22  | Active    | Fatmata Sesay
+ DL-2026-000023 | Sulaiman Bangura   | B        | 2026-05-09 | 2031-05-08  | Active    | Aminata Conteh
+ DL-2026-000007 | Emmanuel Koroma    | B        | 2026-05-09 | 2031-05-08  | Active    | Fatmata Sesay
+ DL-2026-000026 | Hassanatu Macauley | A        | 2026-06-28 | 2031-06-27  | Active    | Ibrahim Bangura
+ DL-2026-000010 | Rugiatu Kanu       | A        | 2026-08-17 | 2031-08-16  | Active    | Ibrahim Bangura
+ DL-2021-000009 | Patrick Williams   | B        | 2021-09-12 | 2031-09-10  | Active    | Fatmata Sesay
+ DL-2026-000011 | Hassanatu Fofanah  | B        | 2026-09-26 | 2031-09-25  | Active    | Fatmata Sesay
+ DL-2026-000027 | Abdul Conteh       | A        | 2026-10-26 | 2031-10-25  | Active    | Aminata Conteh
+(30 rows)
+
+ driver_id | first_name | last_name 
+-----------+------------+-----------
+         2 | Abdul      | Conteh
+         4 | Brima      | Mansaray
+         6 | Hawa       | Samura
+         8 | Brima      | Macauley
+        13 | Patrick    | Williams
+        16 | Fatmata    | Sesay
+        17 | Hassanatu  | Cole
+        18 | Memunatu   | Williams
+        19 | Marie      | Sesay
+        23 | Fatmata    | Bangura
+        24 | Samuel     | Sankoh
+        29 | Brima      | Kamara
+        30 | Alpha      | Barrie
+(13 rows)
+
+ driver_id | first_name | last_name | age 
+-----------+------------+-----------+-----
+         3 | Fatmata    | Williams  |  19
+         4 | Brima      | Mansaray  |  17
+(2 rows)
+
+ plate_number |   make   |  model  | permit_number  | expiry_date | status  
+--------------+----------+---------+----------------+-------------+---------
+ DEA 6318     | Isuzu    | D-Max   | VP-2026-000025 | 2027-07-01  | Active
+ DLZ 2610     | Isuzu    | D-Max   | VP-2026-000017 | 2027-10-14  | Active
+ DMV 4314     | Toyota   | HiAce   |                |             | 
+ EAD 6519     | Honda    | Civic   | VP-2026-000016 | 2026-10-04  | Expired
+ FGX 7203     | Toyota   | Hilux   | VP-2026-000013 | 2026-10-04  | Expired
+ FHH 8202     | Bajaj    | RE Auto | VP-2026-000011 | 2027-07-01  | Active
+ FTJ 6231     | Toyota   | RAV4    |                |             | 
+ FUG 8371     | Honda    | CG 125  |                |             | 
+ FXC 4673     | Toyota   | Corolla |                |             | 
+ GAR 4046     | Bajaj    | Boxer   | VP-2026-000008 | 2026-12-20  | Active
+ HMR 6283     | Isuzu    | FTR     |                |             | 
+ JPV 530      | Nissan   | Urvan   |                |             | 
+ JUZ 4231     | Honda    | CG 125  |                |             | 
+ MCE 9387     | Toyota   | Corolla |                |             | 
+ MUC 7729     | Bajaj    | Boxer   |                |             | 
+ MXN 8827     | Honda    | Civic   | VP-2026-000009 | 2027-05-12  | Active
+ NAS 8636     | Honda    | Civic   | VP-2026-000014 | 2026-10-04  | Expired
+ PBS 4183     | Honda    | Civic   |                |             | 
+ PCX 8438     | Mercedes | Actros  | VP-2026-000004 | 2027-05-12  | Active
+ RCH 615      | Higer    | KLQ6    | VP-2026-000024 | 2026-07-16  | Expired
+ RVD 6428     | Bajaj    | Boxer   | VP-2026-000015 | 2027-10-14  | Active
+ SMJ 7736     | Toyota   | Corolla | VP-2026-000003 | 2026-07-16  | Expired
+ STA 8274     | Yamaha   | YBR 125 | VP-2026-000018 | 2027-07-01  | Active
+ UAD 2653     | Bajaj    | RE Auto | VP-2026-000001 | 2026-02-16  | Expired
+ UFR 6742     | Bajaj    | RE Auto | VP-2026-000019 | 2026-10-04  | Expired
+ UTT 1710     | Higer    | KLQ6    |                |             | 
+ VUE 1870     | Nissan   | Patrol  |                |             | 
+ XDY 4501     | Toyota   | HiAce   |                |             | 
+ XRU 7993     | Toyota   | RAV4    |                |             | 
+ YBM 7750     | Isuzu    | D-Max   | VP-2026-000021 | 2027-11-08  | Active
+ YLL 5792     | Isuzu    | D-Max   |                |             | 
+ YLM 3068     | Higer    | KLQ6    | VP-2026-000006 | 2026-09-09  | Expired
+ YVB 665      | Toyota   | Hilux   |                |             | 
+ YXY 9052     | Nissan   | Sunny   |                |             | 
+ ZBF 2621     | Toyota   | Camry   | VP-2026-000010 | 2026-07-16  | Expired
+ ZUF 9069     | Mercedes | Actros  | VP-2026-000022 | 2026-10-04  | Expired
+(36 rows)
+
+ receipt_number |  payment_type   |    reference    | amount |    method    |          paid_at          
+----------------+-----------------+-----------------+--------+--------------+---------------------------
+ RCT-1002       | License         | DL-2021-000003  | 300.00 | Mobile Money | 2021-02-24 19:51:27.10075
+ RCT-1035       | Vehicle Permit  | VP-2026-000003  | 250.00 | Mobile Money | 2025-07-16 19:51:27.10075
+ RCT-1045       | Vehicle Permit  | VP-2026-000013  | 250.00 | Cash         | 2025-10-04 19:51:27.10075
+ RCT-1040       | Vehicle Permit  | VP-2026-000008  | 250.00 | Card         | 2025-12-10 19:51:27.10075
+ RCT-1003       | License Renewal | DL-2021-000003  | 300.00 | Mobile Money | 2026-02-13 19:51:27.10075
+ RCT-1059       | Fine            | TKT-2026-000001 | 700.00 | Cash         | 2026-05-11 19:51:27.10075
+ RCT-1044       | Vehicle Permit  | VP-2026-000012  | 500.00 | Card         | 2026-07-01 19:51:27.10075
+ RCT-1043       | Vehicle Permit  | VP-2026-000011  | 250.00 | Card         | 2026-07-01 19:51:27.10075
+ RCT-1050       | Vehicle Permit  | VP-2026-000018  | 250.00 | Cash         | 2026-07-01 19:51:27.10075
+ RCT-1060       | Fine            | TKT-2026-000002 | 600.00 | Card         | 2026-07-30 19:51:27.10075
+(10 rows)
+
+ code |               description                | licenses 
+------+------------------------------------------+----------
+ A    | Motorcycle / Tricycle                    |        6
+ B    | Private car / light vehicle              |       16
+ C    | Light goods vehicle (pickup, van)        |        4
+ D    | Passenger service vehicle (minibus, bus) |        3
+ E    | Heavy goods vehicle (truck, trailer)     |        1
+(5 rows)
+
+  status   | total 
+-----------+-------
+ Active    |    22
+ Expired   |     6
+ Suspended |     1
+ Revoked   |     1
+(4 rows)
+
+  payment_type   | payments |  total  | average 
+-----------------+----------+---------+---------
+ License         |       30 | 9800.00 |  326.67
+ Vehicle Permit  |       26 | 7850.00 |  301.92
+ Fine            |       11 | 4400.00 |  400.00
+ License Renewal |        3 |  900.00 |  300.00
+(4 rows)
+
+        name        | drivers 
+--------------------+---------
+ Western Area Urban |       9
+ Kono               |       6
+ Port Loko          |       3
+ Kenema             |       3
+ Kailahun           |       3
+ Western Area Rural |       3
+(6 rows)
+
+ code  |                     description                     | times_issued | total_fined 
+-------+-----------------------------------------------------+--------------+-------------
+ EXP   | Vehicle without a valid road-worthiness certificate |            5 |     2000.00
+ PHN   | Using a mobile phone while driving                  |            4 |     1600.00
+ RLJ   | Running a red light                                 |            3 |     1800.00
+ NHM   | Riding without a helmet                             |            3 |      450.00
+ NSB   | Not wearing a seatbelt                              |            3 |      450.00
+ SPD-1 | Speeding up to 20 km/h over the limit               |            2 |      600.00
+ OVL   | Overloading passengers or goods                     |            1 |      800.00
+ SPD-2 | Speeding more than 20 km/h over the limit           |            1 |      700.00
+(8 rows)
+
+ test_type | taken | passed | pass_rate_pct 
+-----------+-------+--------+---------------
+ Practical |    33 |     32 |          97.0
+ Theory    |    34 |     33 |          97.1
+(2 rows)
+
+ active_drivers | active_vehicles | valid_licenses | suspended_licenses | licenses_expiring_30d | valid_permits | unpaid_fines | unpaid_fines_amount | revenue_this_month 
+----------------+-----------------+----------------+--------------------+-----------------------+---------------+--------------+---------------------+--------------------
+             30 |              34 |             22 |                  1 |                     4 |            13 |           11 |             4000.00 |            1100.00
+(1 row)
+
+ license_number |   driver_name   | category_code | expiry_date | days_to_expiry 
+----------------+-----------------+---------------+-------------+----------------
+ DL-2022-000021 | Rugiatu Barrie  | C             | 2026-11-30  |              5
+ DL-2022-000019 | Fatmata Bangura | B             | 2026-12-07  |             12
+ DL-2024-000029 | Alpha Barrie    | D             | 2026-12-13  |             18
+ DL-2022-000020 | Samuel Sankoh   | B             | 2026-12-20  |             25
+(4 rows)
+
+  ticket_number  |    driver_name     | plate_number |                      violation                      | amount |  due_date  | days_overdue | status  
+-----------------+--------------------+--------------+-----------------------------------------------------+--------+------------+--------------+---------
+ TKT-2026-000018 | Emmanuel Koroma    | XDY 4501     | Vehicle without a valid road-worthiness certificate | 400.00 | 2025-05-04 |          570 | Overdue
+ TKT-2026-000015 | Hassanatu Macauley | VUE 1870     | Using a mobile phone while driving                  | 400.00 | 2025-10-31 |          390 | Overdue
+ TKT-2026-000003 | Fatmata Barrie     | YXY 9052     | Vehicle without a valid road-worthiness certificate | 400.00 | 2026-11-05 |           20 | Unpaid
+ TKT-2026-000009 | Fatmata Williams   | XRU 7993     | Running a red light                                 | 600.00 | 2026-11-27 |            0 | Unpaid
+ TKT-2026-000014 | Sulaiman Bangura   | UTT 1710     | Using a mobile phone while driving                  | 400.00 | 2026-12-03 |            0 | Unpaid
+ TKT-2026-000012 | Patrick Cole       | HMR 6283     | Not wearing a seatbelt                              | 150.00 | 2026-12-03 |            0 | Unpaid
+ TKT-2026-000006 | Rugiatu Kanu       | ZBF 2621     | Vehicle without a valid road-worthiness certificate | 400.00 | 2026-12-03 |            0 | Unpaid
+ TKT-2026-000004 | Memunatu Cole      | JUZ 4231     | Riding without a helmet                             | 150.00 | 2026-12-10 |            0 | Unpaid
+ TKT-2026-000022 | Kadiatu Conteh     | PCX 8438     | Using a mobile phone while driving                  | 400.00 | 2026-12-19 |            0 | Unpaid
+ TKT-2026-000013 | Kadiatu Conteh     | MUC 7729     | Using a mobile phone while driving                  | 400.00 | 2026-12-19 |            0 | Unpaid
+ TKT-2026-000016 | Sulaiman Cole      | MCE 9387     | Speeding up to 20 km/h over the limit               | 300.00 | 2026-12-22 |            0 | Unpaid
+(11 rows)
+
+ driver_id |    driver_name     | fines_last_24_months | demerit_points |   standing    
+-----------+--------------------+----------------------+----------------+---------------
+         7 | Fatmata Barrie     |                    3 |             10 | At risk
+        11 | Emmanuel Koroma    |                    3 |              8 | At risk
+        22 | Kadiatu Conteh     |                    2 |              6 | Good standing
+         3 | Fatmata Williams   |                    2 |              6 | Good standing
+         1 | Hassanatu Macauley |                    3 |              6 | Good standing
+        25 | Rugiatu Barrie     |                    1 |              4 | Good standing
+        28 | Sulaiman Cole      |                    3 |              4 | Good standing
+        27 | Sulaiman Bangura   |                    1 |              3 | Good standing
+        20 | Patrick Cole       |                    2 |              2 | Good standing
+        14 | Rugiatu Kanu       |                    1 |              2 | Good standing
+         5 | Memunatu Cole      |                    1 |              1 | Good standing
+(11 rows)
+
+  month  |  payment_type   | payments | total_amount 
+---------+-----------------+----------+--------------
+ 2026-11 | Fine            |        2 |       750.00
+ 2026-11 | Vehicle Permit  |        2 |       350.00
+ 2026-10 | Fine            |        1 |       300.00
+ 2026-10 | License         |        1 |       150.00
+ 2026-10 | Vehicle Permit  |        2 |       500.00
+ 2026-09 | License         |        1 |       300.00
+ 2026-09 | License Renewal |        1 |       300.00
+ 2026-08 | License         |        1 |       150.00
+ 2026-07 | Fine            |        1 |       600.00
+ 2026-07 | Vehicle Permit  |        4 |      1250.00
+ 2026-06 | Fine            |        1 |       150.00
+ 2026-06 | License         |        1 |       150.00
+(12 rows)
+
+ officer_id |    full_name    |      role       | licenses_issued | tests_conducted | inspections_done | fines_issued | payments_received 
+------------+-----------------+-----------------+-----------------+-----------------+------------------+--------------+-------------------
+          9 | Abdul Sankoh    | Traffic Officer |               0 |               0 |                0 |            6 |                 0
+          7 | Alusine Jalloh  | Inspector       |               0 |               0 |               19 |            0 |                 0
+          4 | Aminata Conteh  | Licensing Clerk |               7 |               0 |                0 |            0 |                23
+          2 | Fatmata Sesay   | Licensing Clerk |              11 |               0 |                0 |            0 |                20
+          6 | Hawa Koroma     | Examiner        |               0 |              36 |                0 |            0 |                 0
+          3 | Ibrahim Bangura | Licensing Clerk |              12 |               0 |                0 |            0 |                27
+         10 | Isata Mansaray  | Traffic Officer |               0 |               0 |                0 |            7 |                 0
+         11 | Joseph Lahai    | Traffic Officer |               0 |               0 |                0 |            9 |                 0
+          8 | Mariama Kanu    | Inspector       |               0 |               0 |               27 |            0 |                 0
+          1 | Mohamed Kamara  | Admin           |               0 |               0 |                0 |            0 |                 0
+          5 | Sorie Turay     | Examiner        |               0 |              31 |                0 |            0 |                 0
+(11 rows)
+
+  payment_type   | payments_count | total_amount 
+-----------------+----------------+--------------
+ Vehicle Permit  |             13 |      3850.00
+ Fine            |              9 |      3600.00
+ License         |              7 |      1750.00
+ License Renewal |              2 |       600.00
+(4 rows)
+
+  driver_name   | age | licenses | vehicles | demerit_points | unpaid_fines_total 
+----------------+-----+----------+----------+----------------+--------------------
+ Fatmata Barrie |  42 |        1 |        7 |             10 |             400.00
+(1 row)
+
+    driver_name     |  owed  
+--------------------+--------
+ Kadiatu Conteh     | 800.00
+ Fatmata Williams   | 600.00
+ Emmanuel Koroma    | 400.00
+ Rugiatu Kanu       | 400.00
+ Sulaiman Bangura   | 400.00
+ Hassanatu Macauley | 400.00
+ Fatmata Barrie     | 400.00
+(7 rows)
+
+       driver       |  owed  
+--------------------+--------
+ Kadiatu Conteh     | 800.00
+ Fatmata Barrie     | 400.00
+ Hassanatu Macauley | 400.00
+ Rugiatu Kanu       | 400.00
+ Emmanuel Koroma    | 400.00
+ Sulaiman Bangura   | 400.00
+ Memunatu Cole      | 150.00
+(7 rows)
+
+    driver_name     | demerit_points | rank 
+--------------------+----------------+------
+ Fatmata Barrie     |             10 |    1
+ Emmanuel Koroma    |              8 |    2
+ Kadiatu Conteh     |              6 |    3
+ Fatmata Williams   |              6 |    3
+ Hassanatu Macauley |              6 |    3
+ Rugiatu Barrie     |              4 |    6
+ Sulaiman Cole      |              4 |    6
+ Sulaiman Bangura   |              3 |    8
+ Patrick Cole       |              2 |    9
+ Rugiatu Kanu       |              2 |    9
+ Memunatu Cole      |              1 |   11
+(11 rows)
+
+  month  | month_total | running_total 
+---------+-------------+---------------
+ 2018-09 |      300.00 |        300.00
+ 2020-01 |      300.00 |        600.00
+ 2020-08 |      300.00 |        900.00
+ 2021-01 |      300.00 |       1200.00
+ 2021-02 |      300.00 |       1500.00
+ 2021-06 |      150.00 |       1650.00
+ 2021-08 |      150.00 |       1800.00
+ 2021-09 |      300.00 |       2100.00
+ 2021-12 |     1000.00 |       3100.00
+ 2022-01 |      300.00 |       3400.00
+ 2022-02 |      300.00 |       3700.00
+ 2022-10 |      300.00 |       4000.00
+ 2023-05 |      700.00 |       4700.00
+ 2023-08 |      600.00 |       5300.00
+ 2023-12 |      600.00 |       5900.00
+ 2024-02 |      600.00 |       6500.00
+ 2024-06 |      300.00 |       6800.00
+ 2024-09 |      600.00 |       7400.00
+ 2024-12 |      400.00 |       7800.00
+ 2025-02 |      250.00 |       8050.00
+ 2025-04 |      800.00 |       8850.00
+ 2025-07 |     1150.00 |      10000.00
+ 2025-09 |      750.00 |      10750.00
+ 2025-10 |     2400.00 |      13150.00
+ 2025-12 |     1250.00 |      14400.00
+ 2026-01 |      550.00 |      14950.00
+ 2026-02 |      300.00 |      15250.00
+ 2026-04 |      950.00 |      16200.00
+ 2026-05 |     1800.00 |      18000.00
+ 2026-06 |      300.00 |      18300.00
+ 2026-07 |     1850.00 |      20150.00
+ 2026-08 |      150.00 |      20300.00
+ 2026-09 |      600.00 |      20900.00
+ 2026-10 |      950.00 |      21850.00
+ 2026-11 |     1100.00 |      22950.00
+(35 rows)
+
+ license_number |    driver_name     | expiry_date |   advice   
+----------------+--------------------+-------------+------------
+ DL-2020-000022 | Memunatu Koroma    | 2025-01-19  | Expired
+ DL-2020-000013 | Hassanatu Cole     | 2025-08-07  | Expired
+ DL-2021-000025 | Brima Kamara       | 2026-01-29  | Expired
+ DL-2023-000012 | Fatmata Sesay      | 2026-05-04  | Expired
+ DL-2021-000016 | Patrick Cole       | 2026-06-03  | Expired
+ DL-2021-000024 | Sulaiman Cole      | 2026-08-27  | Expired
+ DL-2022-000021 | Rugiatu Barrie     | 2026-11-30  | Renew now
+ DL-2022-000019 | Fatmata Bangura    | 2026-12-07  | Renew now
+ DL-2024-000029 | Alpha Barrie       | 2026-12-13  | Renew now
+ DL-2022-000020 | Samuel Sankoh      | 2026-12-20  | Renew now
+ DL-2022-000030 | Brima Macauley     | 2027-01-04  | Renew soon
+ DL-2022-000017 | Nenneh Williams    | 2027-02-08  | Renew soon
+ DL-2024-000008 | Santigie Williams  | 2027-02-28  | Renew soon
+ DL-2024-000018 | Kadiatu Conteh     | 2027-09-16  | OK
+ DL-2022-000001 | Memunatu Cole      | 2027-10-16  | OK
+ DL-2023-000015 | Marie Sesay        | 2028-08-11  | Revoked
+ DL-2018-000005 | Marie Mends        | 2028-09-05  | OK
+ DL-2024-000002 | Hawa Samura        | 2029-06-07  | OK
+ DL-2025-000006 | Nenneh Lahai       | 2029-12-24  | OK
+ DL-2025-000014 | Memunatu Williams  | 2030-07-12  | Suspended
+ DL-2025-000004 | Brima Macauley     | 2030-10-20  | OK
+ DL-2026-000028 | Hawa Samura        | 2031-01-28  | OK
+ DL-2021-000003 | Fatmata Barrie     | 2031-02-22  | OK
+ DL-2026-000023 | Sulaiman Bangura   | 2031-05-08  | OK
+ DL-2026-000007 | Emmanuel Koroma    | 2031-05-08  | OK
+ DL-2026-000026 | Hassanatu Macauley | 2031-06-27  | OK
+ DL-2026-000010 | Rugiatu Kanu       | 2031-08-16  | OK
+ DL-2021-000009 | Patrick Williams   | 2031-09-10  | OK
+ DL-2026-000011 | Hassanatu Fofanah  | 2031-09-25  | OK
+ DL-2026-000027 | Abdul Conteh       | 2031-10-25  | OK
+(30 rows)
+
+  item   |   reference    | expiry_date 
+---------+----------------+-------------
+ License | DL-2022-000021 | 2026-11-30
+ License | DL-2022-000019 | 2026-12-07
+ Permit  | VP-2026-000002 | 2026-12-10
+ License | DL-2024-000029 | 2026-12-13
+ Permit  | VP-2026-000005 | 2026-12-15
+ Permit  | VP-2026-000026 | 2026-12-20
+ License | DL-2022-000020 | 2026-12-20
+ Permit  | VP-2026-000008 | 2026-12-20
+ License | DL-2022-000030 | 2027-01-04
+(9 rows)
+
+   full_name    | fines_issued | share_pct 
+----------------+--------------+-----------
+ Joseph Lahai   |            9 |      40.9
+ Isata Mansaray |            7 |      31.8
+ Abdul Sankoh   |            6 |      27.3
+(3 rows)
+
+ plate_number |  make  |  model  | last_inspection_date | last_inspection_result 
+--------------+--------+---------+----------------------+------------------------
+ MCE 9387     | Toyota | Corolla | 2026-05-09           | Fail
+ FXC 4673     | Toyota | Corolla | 2026-01-29           | Fail
+ VUE 1870     | Nissan | Patrol  | 2026-11-05           | Fail
+ JPV 530      | Nissan | Urvan   | 2026-01-29           | Fail
+ DMV 4314     | Toyota | HiAce   | 2025-10-01           | Fail
+ XDY 4501     | Toyota | HiAce   | 2025-02-13           | Fail
+ UTT 1710     | Higer  | KLQ6    | 2025-02-13           | Fail
+ YLM 3068     | Higer  | KLQ6    | 2026-05-09           | Fail
+ HMR 6283     | Isuzu  | FTR     | 2026-09-06           | Fail
+(9 rows)
+
+BEGIN
+INSERT 0 1
+ driver_id | first_name | last_name |         email          
+-----------+------------+-----------+------------------------
+        35 | Test       | Driver    | test.driver@example.sl
+(1 row)
+
+UPDATE 1
+DELETE 1
+ROLLBACK

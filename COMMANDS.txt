@@ -1,0 +1,57 @@
+Easiest way: double-click RUN_EVERYTHING.bat in the project folder. It builds the database, installs the program and starts it.
+
+ROAD SAFETY AUTHORITY - COMMANDS FOR THE OTHER COMPUTER
+(PostgreSQL 18, Python 3.13 and PyCharm already installed)
+Replace MYPASSWORD with the postgres password of THAT computer. Type one line, press Enter, wait.
+
+--- A. OPEN COMMAND PROMPT IN THE PROJECT FOLDER (no path typing) ---
+1. Unzip the project. Open the folder in File Explorer until you can see: backend, frontend, docs.
+2. Click the address bar at the top of File Explorer, type  cmd  and press Enter.
+   A black window opens already inside the project folder.
+
+--- B. DATABASE (back end) ---
+set "PSQL=C:\Program Files\PostgreSQL\18\bin\psql.exe"
+set PGPASSWORD=MYPASSWORD
+cd backend\sql
+"%PSQL%" -U postgres -d postgres -f 01_create_database.sql
+for %f in (02_create_tables 03_sample_data 04_views 05_indexes 06_functions_procedures 07_triggers) do "%PSQL%" -U postgres -d road_safety_db -v ON_ERROR_STOP=1 -f %f.sql
+"%PSQL%" -U postgres -d road_safety_db -c "SELECT COUNT(*) FROM drivers;"
+
+(The last line must show 30.)
+
+--- C. PROGRAM (front end) ---
+cd ..\..\frontend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+set RSA_DB_PASSWORD=MYPASSWORD
+python main.py
+
+Login: admin   /   admin@2026
+
+--- D. NEXT TIME (only these) ---
+Open the project folder in File Explorer, open the frontend folder, click the address bar, type cmd, Enter, then:
+venv\Scripts\activate
+set RSA_DB_PASSWORD=MYPASSWORD
+python main.py
+
+--- E. IN PYCHARM (optional) ---
+File > Open > choose the frontend folder. Terminal tab at the bottom, then:
+pip install -r requirements.txt
+set RSA_DB_PASSWORD=MYPASSWORD
+python main.py
+
+--- F. PROBLEMS ---
+"python is not recognized"  -> use  py  instead of  python
+psql version is not 18      -> look in C:\Program Files\PostgreSQL for the folder number and change 18 in the first line
+password authentication failed -> wrong password in PGPASSWORD / RSA_DB_PASSWORD
+database is being accessed by other users -> close pgAdmin and the app, repeat B
+Use the SAME Command Prompt window for all steps (the set commands only last for that window).
+
+--- G. PHOTOS (new) ---
+The database now has photo columns. If you built the database BEFORE this version, build it again:
+double-click RUN_EVERYTHING.bat (it rebuilds an old database automatically), or repeat part B above.
+In the program: Drivers / Vehicles / Licenses forms have a photo box.
+  Take photo  = opens the webcam, press Capture      Choose file = pick a .jpg or .png from the computer
+A new record cannot be saved without a photo. Windows camera: Settings > Privacy > Camera > allow desktop apps.
+Licenses tab: select a license, press "View license card" to show the holder's photo with the license details.
